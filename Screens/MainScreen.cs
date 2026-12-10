@@ -30,7 +30,7 @@ public class MainScreen(MedicamentoService medicamentoService) {
         .HighlightStyle(Color.Green)
         .AddChoices(choices)
         .WrapAround()
-        .UseConverter(c => c.Label);
+        .UseConverter(c => $"{c.Label}");
 
       var option = AnsiConsole.Prompt(prompts);
 
@@ -100,10 +100,14 @@ public class MainScreen(MedicamentoService medicamentoService) {
         case 3:
           AnsiConsole.Clear();
 
-          string nombre = AnsiConsole.Ask<string>("[DarkGoldenrod]Indica el nombre de medicamento: [/]");
-          string descripcion = AnsiConsole.Ask<string>("[DarkGoldenrod]Indica la descripción del medicamento: [/]");
-          double precio = AnsiConsole.Ask<double>("[DarkGoldenrod]Indica el precio del medicamento: [/]");
-          string fechaVencimiento = AnsiConsole.Ask<string>("[DarkGoldenrod]Indica la fecha de vencimiento (yyyy-mm-dd): [/]");
+          string nombre = AnsiConsole
+            .Ask<string>("[DarkGoldenrod]Indica el nombre de medicamento: [/]");
+          string descripcion = AnsiConsole
+            .Ask<string>("[DarkGoldenrod]Indica la descripción del medicamento: [/]");
+          double precio = AnsiConsole.
+            Ask<double>("[DarkGoldenrod]Indica el precio del medicamento: [/]");
+          string fechaVencimiento = AnsiConsole
+            .Ask<string>("[DarkGoldenrod]Indica la fecha de vencimiento (yyyy-mm-dd): [/]");
 
           AnsiConsole.WriteLine();
           var confirmedCreate = AnsiConsole.Confirm("¿Estás seguro?");
